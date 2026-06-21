@@ -10,6 +10,17 @@
 ### Giao thức tự động (thực hiện theo thứ tự)
 
 ```
+BƯỚC 0 — ĐỌC SPEC (luôn làm trước tiên nếu có)
+    │
+    ├── docs/spec/INTAKE.md              ← bản đồ toàn bộ spec
+    ├── docs/spec/requirements/features.md  ← scope & acceptance criteria
+    ├── docs/spec/data/schema.md         ← data model
+    ├── docs/spec/data/api.md            ← API contract
+    ├── docs/spec/design/theme.md        ← màu, font, spacing
+    ├── docs/spec/design/screens.md      ← layout từng màn hình
+    ├── docs/spec/design/components.md   ← component specs
+    └── docs/spec/assets/MANIFEST.md     ← tài nguyên cần import
+
 BƯỚC A — Phân loại yêu cầu
     │
     ├── Tính năng mới (chưa tồn tại)?
