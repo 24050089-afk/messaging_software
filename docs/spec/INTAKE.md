@@ -65,8 +65,8 @@
 
 Bạn cần bỏ vào:
 1. `requirements/features.md` → thêm dòng: "Giỏ hàng: thêm/xóa/cập nhật SP, tổng tiền, checkout"
-2. `data/schema.md` → thêm bảng `cart_items`
-3. `design/screens.md` → thêm màn hình `CartScreen` với mô tả layout
-4. (Nếu có mockup) → đặt ảnh vào `assets/mockups/cart.png`
+2. `data/schema.md` → thêm bảng mới nếu tính năng thực sự cần lưu trữ
+3. `design/screens.md` → thêm màn hình mới với mô tả layout
+4. (Nếu có mockup) → đặt ảnh vào `assets/mockups/<ten-screen>.png`
 
 Sau đó nói: **"đọc spec rồi làm tính năng Giỏ Hàng"** — AI đọc đủ 4 file trên và implement.

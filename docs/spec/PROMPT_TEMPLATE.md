@@ -14,11 +14,11 @@ Tôi đang phát triển ứng dụng mobile tên **LT Web**.
 | ORM + DB | Sequelize 6, MySQL 8.0 (Docker) |
 | Auth | JWT (jsonwebtoken) + bcryptjs |
 | Validation BE | express-validator |
-| Frontend | React Native 0.73, Expo SDK 54 |
+| Frontend | React Native 0.81, Expo SDK 54 |
 | Navigation | React Navigation 6 (Stack + Bottom Tabs) |
 | HTTP | Axios + interceptors (auto-attach Bearer token) |
 | Storage | AsyncStorage |
-| State | Context API + useReducer |
+| State | Context API + hooks |
 | Device | DeviceContext → useDevice() → safeTop, contentPaddingBottom |
 | Responsive | dimensions.js → scale(), vs(), ms(), sp, fs, responsive() |
 
@@ -35,26 +35,24 @@ Request → Router → Middleware (auth/validate) → Controller → Model (Sequ
 Navigation → Screen → State/Context → API Layer → Components → StyleSheet
 ```
 - API functions: `get<X>Api`, `create<X>Api`, `update<X>Api`, `delete<X>Api`
-- Axios baseURL: `http://<LAN_IP>:3000/api`
+- API baseURL development: `http://<LAN_IP>:4000/api`
 
 ### Navigation hiện có
 ```
-AuthStack: Login, Register
-AppStack:  Main (HomeTabs) → HomeTabs: Home, Profile
-           ProductDetail, ProductForm
+AuthStack: Login, Register, ForgotPassword
+AppStack:  Main (HomeTabs) → HomeTabs: Chats, Friends, Profile
+           Chat, NewChat
 ```
 
 ### Design System
 ```
-PRIMARY    #2563EB   — nút chính, active, accent
-TEXT       #111827   — tiêu đề, text quan trọng
-TEXT_SUB   #6B7280   — label phụ, placeholder
-BG         #F9FAFB   — nền app
+PRIMARY    #087F8C   — nút chính, active, accent (light)
+TEXT       #11181C   — tiêu đề, text quan trọng (light)
+TEXT_SUB   #56656D   — label phụ, placeholder (light)
+BG         #F3F6F8   — nền app (light)
 SURFACE    #FFFFFF   — card, input, modal
-BORDER     #E5E7EB   — viền input, divider
-ERROR      #EF4444   — lỗi
-SUCCESS    #10B981   — thành công
-WARNING    #F59E0B   — cảnh báo
+BORDER     #CFDADF   — viền input, divider (light)
+ERROR      #C9363E   — lỗi (light)
 
 Font scale (moderate scaled): xs=11, sm=13, md=15, lg=17, xl=20, xxl=24, h2=28, h1=34
 Spacing (scaled):              xs=4,  sm=8,  md=16, lg=24, xl=32, xxl=48
@@ -67,7 +65,10 @@ Shadow:                        sm(elev 2), md(elev 4), lg(elev 8), xl(elev 12)
 |---|---|
 | `Button` | title, onPress, loading, variant(primary\|outline), style |
 | `Input` | label, value, onChangeText, placeholder, error, secureTextEntry, keyboardType, multiline |
-| `ProductCard` | item(Product), onPress |
+| `Avatar` | user, size |
+| `ChatListItem` | conversation, currentUserId, onPress |
+| `MessageBubble` | message, mine, onLongPress |
+| `UserListItem` | user, subtitle, actionTitle, onAction |
 
 ### Utilities có sẵn
 | Utility | Import | Dùng |
@@ -81,8 +82,10 @@ Shadow:                        sm(elev 2), md(elev 4), lg(elev 8), xl(elev 12)
 | `useAuth()` | `../store/AuthContext` | user, token, login, logout |
 
 ### Data Models hiện có
-**User**: id, name, email, password(bcrypt), avatar, role(user\|admin)  
-**Product**: id, name, description, price(DECIMAL), stock(INT), image_url, user_id(FK→users)
+**User**: id, name, email, password(bcrypt), avatar, role(user\|admin)
+**Conversation**: id, type(private\|group), name, avatar, created_by
+**Message**: id, conversation_id, sender_id, content, type, reply_to_id, edited, recalled
+**Attachment**: id, message_id, file_url, file_type, size, thumbnail_url
 
 ### Quy tắc bắt buộc
 1. Endpoint mới: khai báo rõ Public / Protected / Admin
@@ -250,7 +253,7 @@ Nếu dùng design system hiện có thì ghi: `(Dùng design system hiện có,
 - [quy tắc đặc biệt]
 ```
 
-Nếu không cần component mới: `(Dùng Button/Input/ProductCard hiện có)`
+Nếu không cần component mới: `(Dùng component hiện có trong docs/spec/design/components.md)`
 
 ---
 
